@@ -1,0 +1,365 @@
+.shell .hero .ribbon {
+  animation: none;
+  overflow: hidden;
+}
+.ribbon canvas {
+  height: 100%;
+  width: 100%;
+}
+.hero-text {
+  min-width: 0;
+}
+.hero-text p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: min(38vw, 520px);
+}
+.reactions {
+  display: flex;
+  gap: 6px;
+  border: 1px solid #fff4;
+  background: #21102390;
+  position: absolute;
+  bottom: 28px;
+  right: 30px;
+  padding: 5px;
+  border-radius: 32px;
+}
+.reactions button:not(.liked) {
+  color: white;
+}
+.reactions button:hover {
+  background: #ffffff24 !important;
+  color: white !important;
+}
+.avatar {
+  gap: 8px;
+  width: auto;
+  padding: 3px 13px 3px 3px;
+  background: var(--panel);
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  height: 46px;
+}
+.avatar img {
+  width: 38px;
+  height: 38px;
+}
+.fox-pic {
+  object-fit: cover;
+  border-radius: 50%;
+  width: 58px;
+  height: 58px;
+}
+.identity,
+.username,
+.photo-picker,
+.award b,
+.cloud-title,
+.cloud-caption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.username {
+  gap: 5px;
+  font-weight: 750;
+  min-width: 0;
+}
+.username b {
+  max-width: 130px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.identity {
+  padding: 14px;
+  background: linear-gradient(125deg, #fe76271a, #aa67ff15);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  margin: 10px 0 19px;
+}
+.role {
+  font-size: 11px;
+  color: var(--soft);
+  margin-left: auto;
+}
+.identity .username {
+  font-size: 18px;
+}
+.photo-picker {
+  cursor: pointer;
+  color: var(--soft);
+}
+.photo-picker:focus-within {
+  outline: 2px solid var(--orange);
+}
+.amber {
+  --nick: var(--orange);
+}
+.lilac {
+  --nick: #c89cff;
+}
+.mint {
+  --nick: #56dfc2;
+}
+[data-theme='light'] .lilac {
+  --nick: #792dc5;
+}
+[data-theme='light'] .mint {
+  --nick: #00715c;
+}
+.username,
+.colors button,
+.colors button[aria-pressed='true'] {
+  color: var(--nick);
+}
+.colors button[aria-pressed='true'] {
+  border-color: var(--nick);
+  background: color-mix(in srgb, var(--nick) 10%, transparent);
+}
+.award {
+  margin: 20px 0;
+}
+.award p {
+  font-size: 13px;
+  color: var(--soft);
+}
+.award svg,
+.cloud-title svg,
+.widget-btn svg {
+  color: var(--orange);
+}
+progress {
+  width: 100%;
+  height: 8px;
+  margin: 12px 0;
+  display: block;
+}
+progress,
+input[type='range'] {
+  accent-color: var(--orange);
+}
+.sheet-profile .primary {
+  margin-bottom: 13px;
+}
+summary {
+  cursor: pointer;
+  color: var(--orange);
+}
+.cloud {
+  margin-top: 20px;
+  padding: 20px;
+  background: var(--panel);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+.cloud-title {
+  font-size: 20px;
+  font-weight: 780;
+  margin-bottom: 17px;
+}
+.cloud-title a {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+.cloud-caption {
+  margin: 16px 0;
+  color: var(--soft);
+  justify-content: space-between;
+}
+.cloud-caption small {
+  text-align: right;
+  width: 50%;
+}
+.sc-pending {
+  margin-top: 18px;
+  height: 60px;
+  border-radius: 16px;
+  background: linear-gradient(100deg, var(--panel) 20%, var(--hover) 50%, var(--panel) 80%)
+    center/200% 100%;
+  animation: loading 1.3s linear infinite;
+}
+.widget-box {
+  position: fixed;
+  left: 16px;
+  bottom: calc(var(--foot) + var(--tabs) + 15px);
+  width: min(440px, calc(100vw - 32px));
+  padding: 4px 12px 12px;
+  border-radius: 18px;
+  z-index: 8;
+  box-shadow: 0 12px 48px #0004;
+  visibility: hidden;
+}
+.widget-box.shown {
+  visibility: visible;
+}
+#sc-host iframe {
+  display: block;
+  width: 100%;
+  height: 142px;
+  border: none;
+  border-radius: 11px;
+}
+.player .now {
+  gap: 7px;
+}
+.waiting {
+  animation: pulse 1.1s infinite;
+}
+.signal {
+  gap: 0;
+}
+.signal i {
+  background: none;
+  box-shadow: 0 0 0 0 transparent;
+}
+.signal {
+  background: linear-gradient(to right, var(--orange) var(--played), var(--dim) var(--played));
+  mask-image: var(--mask);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.signal.plain {
+  height: 5px;
+  border-radius: 8px;
+}
+.signal i {
+  display: none;
+}
+.swipe,
+.now {
+  touch-action: pan-y;
+}
+@media (max-width: 1100px) {
+  .avatar .username {
+    display: none;
+  }
+  .avatar {
+    padding: 0;
+    width: 38px;
+    height: 38px;
+  }
+  .hero-text p {
+    max-width: 50vw;
+  }
+}
+@media (max-width: 760px) {
+  .hero-text p {
+    max-width: 80vw;
+  }
+  .player .controls .icon-btn:nth-child(2),
+  .player .controls .icon-btn:nth-child(4) {
+    display: inline-flex;
+  }
+  .player .now {
+    gap: 1px;
+  }
+  .player .now-title {
+    gap: 7px;
+  }
+  .player .controls .icon-btn:not(.main-play),
+  .player .icon-btn {
+    width: 32px;
+  }
+  .player {
+    gap: 0;
+    padding-inline: 8px;
+  }
+  .player .controls {
+    gap: 1px;
+  }
+  .hero:has(.reactions) {
+    padding-bottom: 78px;
+  }
+  .reactions {
+    left: 20px;
+    bottom: 15px;
+    width: fit-content;
+    right: auto;
+    padding: 2px;
+  }
+  .cloud {
+    padding: 13px;
+  }
+  .cloud .options button {
+    padding: 10px;
+    font-size: 13px;
+  }
+  .hero-text p {
+    width: 100%;
+    max-width: 70vw;
+  }
+  .hero:has(.reactions) .hero-actions {
+    margin-top: 18px;
+  }
+  .hero:has(.reactions) .primary,
+  .hero:has(.reactions) .tune {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .player .now:has(.widget-btn) .liked,
+  .player .now:has(.widget-btn) button[aria-pressed] {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .role {
+    font-size: 10px;
+  }
+  .identity {
+    padding: 9px;
+    gap: 5px;
+  }
+  .identity .fox-pic {
+    width: 40px;
+    height: 40px;
+  }
+  .player .now .cover {
+    width: 33px;
+  }
+  .player .icon-btn,
+  .player .controls .icon-btn:not(.main-play) {
+    width: 28px;
+  }
+  .hero:has(.reactions) .tune {
+    padding-inline: 9px;
+  }
+}
+.shelf-controls {
+  display: none;
+}
+@media (min-width: 761px) {
+  .shelf-controls {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .shelf-controls button {
+    width: 32px;
+    height: 32px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+  }
+  .shelf-controls button:disabled {
+    opacity: 0.32;
+  }
+  .shelf-controls svg {
+    width: 18px;
+  }
+  .covers {
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 5 * var(--gap)) / 6);
+    padding-block: 5px;
+    margin-block: -5px;
+  }
+  .album {
+    scroll-snap-align: start;
+  }
+}

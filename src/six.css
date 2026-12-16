@@ -1,0 +1,382 @@
+/* Veyra */
+.shell {
+  isolation: isolate;
+  position: relative;
+}
+.wallpaper6 {
+  display: none;
+  position: absolute;
+  inset: -5%;
+  pointer-events: none;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+}
+.shell[data-wall='gradient'] .wallpaper6 {
+  display: block;
+  background:
+    linear-gradient(126deg, var(--brand), transparent 54%, var(--endTone)),
+    radial-gradient(ellipse at 65% 25%, var(--endTone), transparent 60%);
+  opacity: 0.26;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell[data-motion='true'] .wallpaper6 {
+    animation: pan6 23s ease-in-out infinite alternate;
+  }
+}
+@keyframes pan6 {
+  from {
+    transform: translate(-2%, 1%) scale(1.01);
+  }
+  to {
+    transform: translate(2%, -1%) scale(1.1);
+  }
+}
+.shell .loginCard .gateDrawing:after,
+.shell .loginCard .gateDrawing span {
+  display: none;
+}
+.shell .loginCard .gateDrawing {
+  background: radial-gradient(ellipse 95% 80% at 50% 93%, #623122 0%, #321e1b 55%, #221a1a);
+}
+.shell .loginCard .gateDrawing:before {
+  mask-position: 50% 90%;
+  mask-size: min(74%, 286px) auto;
+}
+@media (max-width: 700px) {
+  .shell .loginCard .gateDrawing:before {
+    mask-position: 94% center;
+    mask-size: 39%;
+  }
+}
+.shell .sheet-profile .sheet-head {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+  gap: 12px;
+  align-items: center;
+  min-height: 36px;
+}
+.shell .sheet-profile .sheet-head h2 {
+  text-align: center;
+  margin: 0;
+  line-height: 1.2;
+  padding: 0;
+}
+.shell .sheet-profile .sheet-head .icon-btn {
+  display: grid;
+  place-items: center;
+  position: static;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  align-self: center;
+  transform: none;
+}
+.shell .sheet-profile .sheet-head .icon-btn svg {
+  width: 19px;
+  height: 19px;
+}
+.shell .profileColumns {
+  align-items: start;
+}
+.shell .profileColumns .editNick + .editBio {
+  margin-top: -4px;
+}
+.shell .profileColumns .editBio > input {
+  padding: 0 14px;
+  height: 41px;
+  margin-top: 7px;
+  border-radius: 10px;
+}
+.bio6 {
+  margin: 0 0 18px;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.shell .topbar .avatar,
+.shell .username,
+.shell .publicName h2,
+.shell .now-note b {
+  align-items: center;
+  gap: 7px;
+  line-height: 1.3;
+}
+.shell .roleMark,
+.shell .note-row .roleMark {
+  display: inline-block;
+  vertical-align: middle;
+  object-fit: contain;
+}
+.shell .now-note .roleMark,
+.shell .note-row .roleMark {
+  height: 16px;
+  width: 16px;
+  min-width: 16px;
+}
+.shell .now-note b {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.shell .setting-group .swatches {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.shell .setting-group .swatches button {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+.tone6 {
+  background: transparent;
+  cursor: pointer;
+  width: 42px;
+  height: 36px;
+  border: 0;
+}
+.shell .setting-line small {
+  margin-left: auto;
+  font-weight: 500;
+}
+.shell .setting-line small + .switch {
+  margin-left: 8px;
+}
+.disc6 {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  min-width: 22px;
+  vertical-align: middle;
+  background: var(--brand);
+  mask: url(/chalk/disc.png) center / contain no-repeat;
+  flex-shrink: 0;
+}
+.empty .disc6 {
+  width: 82px;
+  height: 82px;
+}
+.shell .hero .ribbon {
+  background: linear-gradient(110deg, #17151b, color-mix(in srgb, var(--brand) 13%, #121116));
+}
+.shell .hero .ribbon canvas {
+  mask-image: linear-gradient(90deg, transparent 2%, #0004 28%, black 53%);
+}
+.shell .album-play {
+  place-items: center;
+  padding: 0;
+  transform: none;
+  transition: opacity 0.18s ease;
+}
+.shell .album-play svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+.shell .cloud > .secondary-btn {
+  margin: 4px 16px 14px 0;
+}
+.shell .sources {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mixActions6 {
+  display: flex;
+  gap: 16px;
+  color: var(--soft);
+  font-size: 14px;
+}
+.mixActions6 button:hover {
+  color: var(--text);
+}
+.shell :focus:not(:focus-visible) {
+  outline: none !important;
+}
+.shell :focus-visible {
+  outline: 1px solid var(--soft);
+  outline-offset: 2px;
+}
+.shell .lyric5 {
+  position: relative;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  mask-image: linear-gradient(transparent, black 11%, black 89%, transparent);
+  padding: 16vh 12px 23vh 0;
+}
+.shell .lyric5 button {
+  transition:
+    color 0.24s,
+    opacity 0.22s;
+  letter-spacing: -0.02em;
+  line-height: 1.38;
+  opacity: 0.48;
+  font-size: clamp(18px, 2vw, 24px);
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.shell .lyric5 button[aria-current='true'],
+.shell .lyric5 button:hover {
+  opacity: 1;
+}
+.shell[data-theme='light'] .lyric5 button[aria-current='true'] {
+  color: color-mix(in srgb, var(--brand) 46%, black);
+}
+@media (max-width: 640px) {
+  .mixActions6 {
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: end;
+  }
+  .shell .setting-group .swatches {
+    gap: 10px;
+  }
+}
+
+.shell .profileColumns .editBio {
+  font-size: 14px;
+  font-weight: 650;
+}
+.shell .hero .ribbon:after {
+  opacity: 0.45;
+}
+.shell[data-theme='light'] {
+  --bg: #fff;
+}
+.shell[data-theme='light'] .disc6 {
+  background: color-mix(in srgb, var(--brand) 53%, #261b16);
+}
+.shell .sheet-profile .sheet-head .icon-btn:hover {
+  background: var(--line);
+  color: var(--text);
+}
+
+.shell .accountFields6 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  min-width: 0;
+}
+.shell .accountFields6 label.editBio,
+.shell .accountFields6 label.editNick {
+  display: grid;
+  margin: 0;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+.shell .accountFields6 label input.text-field {
+  margin: 0;
+  width: 100%;
+  height: 42px;
+  background: var(--panel);
+  min-width: 0;
+  border: 1px solid var(--line);
+}
+.shell .accountFields6 label input:focus-visible {
+  outline: 1px solid var(--soft);
+  outline-offset: 0;
+  box-shadow: none;
+}
+@media (min-width: 921px) and (max-height: 820px) {
+  .shell .accountFields6 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+  .shell .accountFields6 .editNick span {
+    min-width: 0;
+  }
+  .shell .accountFields6 .editNick input {
+    padding-right: 32px;
+  }
+}
+
+.shell .search-field input:focus-visible,
+.shell .notes form input:focus-visible {
+  outline: none;
+}
+.shell .search-field:focus-within {
+  border-color: color-mix(in srgb, var(--soft) 55%, transparent);
+}
+
+.shell {
+  --ink7: var(--brand);
+}
+.shell[data-theme='light'] {
+  --ink7: color-mix(in srgb, var(--brand) 67%, #221f24);
+}
+.shell .empty > span,
+.shell .cover.placeholder,
+.shell .fileCover,
+.shell .my-lists .placeholder {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  display: grid;
+  place-items: center;
+}
+.shell .empty > span {
+  margin: 0;
+  width: 126px;
+}
+.shell .cover > .disc6,
+.shell .empty .disc6 {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+}
+.shell[data-theme] .disc6,
+.shell .quiet i.chalk7,
+.shell .profileColumns .badge .coin i,
+.shell .roleMark,
+.shell .username .roleMark {
+  background: var(--ink7);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+.shell .quiet .chalk7 {
+  display: block;
+  width: 108px;
+  height: 108px;
+}
+.shell .notes .quiet .chalk7 {
+  width: 66px;
+  height: 66px;
+}
+.shell .genres a {
+  --genre: var(--brand);
+}
+.shell .genres a .genreInk {
+  position: absolute;
+  right: 4%;
+  top: 6%;
+  width: 50%;
+  height: 80%;
+  mask-size: contain;
+  mask-position: right center;
+  mask-repeat: no-repeat;
+  background: var(--brand);
+  z-index: -1;
+}
+.shell .loginCard .gateDrawing:before,
+.shell .sketch5:before,
+.shell .miniInk {
+  background: var(--brand);
+}
+.shell .loginCard .gateDrawing {
+  background: linear-gradient(#17161a, color-mix(in srgb, var(--brand) 19%, #141316));
+}
+.shell .hero .ribbon {
+  background: #131217;
+}
+.shell .hero .ribbon canvas {
+  mask-image: linear-gradient(90deg, transparent 4%, #0004 30%, black 60%);
+}
+@media (max-width: 700px) {
+  .shell .genres a .genreInk {
+    height: 65%;
+    width: 52%;
+  }
+}

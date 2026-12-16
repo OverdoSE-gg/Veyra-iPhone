@@ -1,0 +1,32 @@
+name: iPhone
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify Apple and Rust tools
+        run: |
+          xcodebuild -version
+          rustup default stable
+          command -v xcodegen || brew install xcodegen
+          command -v pod || brew install cocoapods
+      - name: Build for a physical iPhone
+        run: bash packaging/ios.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Veyra-iPhone-unsigned
+          path: release/Veyra-iPhone-unsigned.ipa
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+

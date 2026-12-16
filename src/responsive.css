@@ -1,0 +1,583 @@
+@media (max-height: 810px) and (min-width: 761px) {
+  .shell {
+    --foot: 84px;
+    --bar: 76px;
+  }
+  .hero {
+    padding-block: 24px;
+    min-height: clamp(205px, 29vh, 235px);
+  }
+  .hero h1 {
+    font-size: clamp(46px, 4.25vw, 62px);
+  }
+  .hero-actions {
+    margin-top: 22px;
+  }
+  .hero .primary,
+  .tune {
+    min-height: 46px;
+  }
+  .shelf {
+    margin-top: 24px;
+  }
+  .section-title {
+    margin-bottom: 14px;
+  }
+  .sidebar .brand {
+    margin-bottom: 4px;
+  }
+  .side-rule {
+    margin-block: 17px;
+  }
+  .sidebar nav a {
+    min-height: 43px;
+  }
+  .sidebar .my-lists a {
+    min-height: 41px;
+  }
+  .now .cover {
+    width: 52px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  .shell {
+    --sidebar: 204px;
+    --gutter: 24px;
+    --gap: 15px;
+  }
+  .sidebar {
+    padding-inline: 10px;
+  }
+  .sidebar nav a {
+    font-size: 14px;
+    gap: 10px;
+    padding-inline: 12px;
+  }
+  .search-field {
+    width: min(60%, 460px);
+  }
+  .hero {
+    border-radius: 23px;
+  }
+  .hero h1 {
+    font-size: 49px;
+  }
+  .hero .primary,
+  .tune {
+    font-size: 14px;
+    min-height: 46px;
+    padding-inline: 20px;
+  }
+  .genres a {
+    font-size: 17px;
+    padding: 13px;
+  }
+  .player {
+    gap: 14px;
+    padding-inline: 19px;
+  }
+  .utility {
+    gap: 6px;
+  }
+  .track {
+    gap: 6px;
+  }
+  .row-main {
+    gap: 10px;
+  }
+  .now {
+    gap: 7px;
+  }
+  .now-title {
+    gap: 10px;
+  }
+  .track .duration {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  .shell {
+    --sidebar: 80px;
+    --gutter: 23px;
+  }
+  .sidebar .brand,
+  .sidebar nav a {
+    font-size: 0;
+    gap: 0;
+    justify-content: center;
+    padding-inline: 0;
+  }
+  .sidebar .brand {
+    height: var(--bar);
+  }
+  .sidebar .brand svg {
+    width: 33px;
+  }
+  .sidebar .side-heading,
+  .sidebar .new-btn {
+    display: none;
+  }
+  .sidebar nav a svg {
+    height: 22px;
+    width: 22px;
+  }
+  .sidebar .my-lists a {
+    font-size: 0;
+    gap: 0;
+    padding-left: 0;
+  }
+  .sidebar .my-lists a img {
+    width: 32px;
+  }
+  .player {
+    grid-template-columns: minmax(0, 1fr) 40% minmax(0, 1fr);
+    padding-inline: 12px;
+  }
+  .now .cover {
+    width: 44px;
+  }
+  .now .icon-btn {
+    width: 30px;
+  }
+  .metadata b {
+    font-size: 14px;
+  }
+  .metadata small {
+    font-size: 12px;
+  }
+  .utility,
+  .volume {
+    gap: 1px;
+  }
+  .controls {
+    gap: 5px;
+  }
+  .signal i:nth-child(3n) {
+    display: none;
+  }
+  .top-tools {
+    gap: 10px;
+  }
+  .topbar {
+    gap: 14px;
+  }
+  .search-field {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .search-field kbd {
+    display: none;
+  }
+  .art-lettering {
+    font-size: 7px;
+  }
+  .hero {
+    padding: 26px;
+  }
+}
+@media (max-width: 860px) {
+  .trend-grid {
+    display: block;
+  }
+  .genres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .shell {
+    --sidebar: 0px;
+    --bar: calc(68px + env(safe-area-inset-top));
+    --foot: 72px;
+    --tabs: calc(66px + env(safe-area-inset-bottom));
+    --gutter: 20px;
+    --gap: 15px;
+    display: block;
+  }
+  .sidebar,
+  .topbar .history-btns,
+  .topbar .search-field,
+  .topbar.searching .brand,
+  .topbar.searching .theme-btn,
+  .search-field kbd {
+    display: none;
+  }
+  .topbar .brand,
+  .topbar.searching .search-field {
+    display: flex;
+  }
+  .workspace {
+    height: 100%;
+  }
+  .topbar {
+    padding-top: env(safe-area-inset-top);
+    gap: 14px;
+  }
+  .brand {
+    font-size: 25px;
+    gap: 8px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .theme-btn,
+  .avatar,
+  .avatar img {
+    width: 36px;
+    height: 36px;
+  }
+  .top-tools {
+    gap: 10px;
+  }
+  .topbar .search-field {
+    flex: 1;
+    min-width: 0;
+    height: 43px;
+    padding: 0 10px 0 13px;
+    gap: 8px;
+  }
+  .search-field input {
+    font-size: 14px;
+  }
+  .mobile-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    height: var(--tabs);
+    z-index: 2;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mobile-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 100%;
+    font-size: 11px;
+    font-weight: 660;
+    color: var(--muted);
+  }
+  .mobile-nav a.active {
+    color: var(--orange);
+  }
+  .mobile-nav svg {
+    width: 22px;
+    height: 22px;
+  }
+  .mobile-nav a.active svg {
+    stroke-width: 2.25;
+  }
+  .content {
+    padding-bottom: calc(var(--tabs) + var(--foot) + 30px);
+  }
+  #page {
+    scroll-padding-bottom: calc(var(--tabs) + var(--foot) + 30px);
+  }
+  h1 {
+    font-size: 30px;
+  }
+  h2 {
+    font-size: 22px;
+  }
+  .hero {
+    padding: 24px 25px;
+    min-height: 230px;
+    border-radius: 24px;
+  }
+  .ribbon {
+    background-size:
+      cover,
+      110% 100%;
+    background-position:
+      center,
+      left center;
+  }
+  .hero h1 {
+    font-size: 46px;
+  }
+  .hero p {
+    margin-top: 8px;
+    font-size: 15px;
+  }
+  .hero-actions {
+    gap: 10px;
+  }
+  .hero .primary,
+  .tune {
+    min-height: 45px;
+    font-size: 14px;
+    padding-inline: 18px;
+    gap: 7px;
+  }
+  .hero .primary svg,
+  .tune svg {
+    width: 17px;
+  }
+  .shelf {
+    margin-top: 25px;
+  }
+  .section-title {
+    margin-bottom: 14px;
+  }
+  .section-title a {
+    font-size: 13px;
+  }
+  .covers {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 5px var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+  .covers::-webkit-scrollbar {
+    display: none;
+  }
+  .album {
+    width: clamp(132px, 34vw, 164px);
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .album b {
+    margin: 10px 0 2px;
+  }
+  .art {
+    border-radius: 16px;
+  }
+  .art-lettering {
+    font-size: 9px;
+  }
+  .art-lettering.neon {
+    font-size: 19px;
+  }
+  .genres a {
+    font-size: 18px;
+    padding: 14px;
+    border-radius: 17px;
+    min-height: 113px;
+  }
+  .track {
+    gap: 6px;
+    padding: 7px 0;
+  }
+  .track .icon-btn {
+    width: 36px;
+    height: 38px;
+  }
+  .row-main {
+    gap: 11px;
+  }
+  .rank {
+    min-width: 12px;
+  }
+  .metadata b {
+    font-size: 14px;
+  }
+  .metadata small {
+    font-size: 13px;
+  }
+  .player {
+    height: calc(var(--foot) - 8px);
+    position: fixed;
+    bottom: calc(var(--tabs) + 7px);
+    left: 10px;
+    right: 10px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    display: flex;
+    padding: 0 11px;
+    gap: 3px;
+    box-shadow:
+      0 4px 28px #0002,
+      inset 0 1px 1px #ffffff0d;
+  }
+  .now {
+    flex: 1;
+    gap: 5px;
+  }
+  .now-title {
+    gap: 11px;
+    flex: 1;
+  }
+  .now .cover {
+    width: 43px;
+    border-radius: 11px;
+  }
+  .player .icon-btn {
+    height: 37px;
+    width: 37px;
+  }
+  .player .icon-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+  .player .controls,
+  .player .utility {
+    gap: 3px;
+  }
+  .player .progress,
+  .player .controls .icon-btn:is(:first-child, :last-child, :nth-child(2)),
+  .player .volume,
+  .player .expand {
+    display: none;
+  }
+  .player .controls .main-play {
+    height: 36px;
+    width: 36px;
+  }
+  .sheet {
+    margin: auto auto 0;
+    border-radius: 25px 25px 0 0;
+    width: 100%;
+    max-height: 92dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sheet-player {
+    min-height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+  }
+  .sheet-inner {
+    padding: 21px;
+  }
+  .big-player {
+    max-width: min(100%, 48vh, 460px);
+    margin: clamp(12px, 4vh, 90px) auto 10px;
+  }
+  .sheet-player .big-player .controls {
+    justify-content: space-between;
+  }
+  .setting-group {
+    padding: 19px;
+  }
+  .setting-group .options button {
+    padding: 12px;
+    font-size: 14px;
+  }
+  .shortcuts {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .shell {
+    --gutter: 17px;
+    --gap: 13px;
+  }
+  .hero {
+    min-height: clamp(234px, 62vw, 278px);
+    padding: 23px 20px;
+    align-items: stretch;
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 10.5vw, 49px);
+  }
+  .hero p {
+    font-size: 14px;
+    color: #f1e9ff;
+  }
+  .hero-actions {
+    margin-top: auto;
+    gap: 9px;
+  }
+  .hero .primary,
+  .tune {
+    padding-inline: clamp(13px, 4.2vw, 25px);
+    min-height: 44px;
+  }
+  .hero .tune {
+    background-color: #1e163875;
+  }
+  .ribbon {
+    background:
+      linear-gradient(155deg, #120b25bf, #1b122d18 50%, #22102922),
+      radial-gradient(ellipse at 64% 80%, #a7355a, #261734);
+    inset: 0;
+  }
+  .track .duration {
+    display: none;
+  }
+  .album {
+    width: clamp(134px, 37vw, 178px);
+  }
+  .setting-line {
+    font-size: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .shell {
+    --gutter: 13px;
+  }
+  .hero {
+    padding: 22px 15px;
+  }
+  .hero-actions {
+    gap: 7px;
+  }
+  .hero .primary,
+  .tune {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .player {
+    padding-inline: 8px;
+    gap: 1px;
+  }
+  .now-title {
+    gap: 8px;
+  }
+  .player .icon-btn {
+    width: 32px;
+  }
+  .player .icon-btn:nth-child(4) {
+    display: none;
+  }
+  .metadata b {
+    font-size: 13px;
+  }
+  .metadata small {
+    font-size: 12px;
+  }
+  .sheet-inner {
+    padding: 16px;
+  }
+  .options button {
+    padding: 9px 12px;
+  }
+  .genres a {
+    font-size: 16px;
+  }
+  .mobile-nav a {
+    font-size: 10px;
+  }
+}
+@media (max-height: 540px) and (max-width: 760px) {
+  .shell {
+    --bar: 52px;
+    --tabs: 51px;
+    --foot: 63px;
+  }
+  .hero {
+    min-height: 192px;
+  }
+  .mobile-nav a {
+    gap: 0;
+  }
+  .sheet-player .big-player {
+    max-width: min(440px, 90vw);
+  }
+  .sheet-player .big-player .swipe .cover {
+    display: none;
+  }
+}

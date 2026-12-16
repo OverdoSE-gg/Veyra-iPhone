@@ -1,0 +1,696 @@
+/* Shared by first launch and the profile editor inside the player. */
+.gate {
+  background:
+    radial-gradient(
+      ellipse at 42% -10%,
+      color-mix(in srgb, var(--brand) 12%, transparent),
+      transparent 52%
+    ),
+    var(--bg);
+  padding: clamp(12px, 2.3vh, 26px);
+}
+.entry,
+.shell dialog.sheet.sheet-profile {
+  --card: color-mix(in srgb, var(--side) 92%, var(--text) 3%);
+  background: var(--card);
+  box-shadow: 0 26px 90px #03020530;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+.gate .entry.expanded,
+.shell dialog.sheet.sheet-profile {
+  width: min(962px, 100%);
+  max-width: 100%;
+}
+.gate .entry.phase2 {
+  width: min(672px, 100%);
+}
+.shell dialog.sheet.sheet-profile {
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  overflow-y: auto;
+  animation: appear 0.22s ease-out;
+}
+.entry.expanded,
+.sheet-profile .sheet-inner {
+  padding: 24px 28px 26px;
+  max-height: none;
+  overflow: visible;
+}
+.setupTitle,
+.sheet-profile .sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+.setupTitle h2,
+.sheet-profile .sheet-head h2 {
+  font-size: 23px;
+  line-height: 1.23;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.setupTitle span,
+.achieve h3 span {
+  font-weight: 750;
+  font-size: 13px;
+  color: var(--soft);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.setupTitle span {
+  margin-left: auto;
+}
+.setupTitle img {
+  width: 36px;
+  border-radius: 12px;
+}
+.profileColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
+  gap: 30px;
+  align-items: start;
+}
+.profileFields {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 15px;
+  align-self: stretch;
+  font-size: 14px;
+  font-weight: 650;
+}
+.profileCard {
+  background: var(--panel);
+  border-radius: 17px;
+  overflow: hidden;
+}
+.profileBanner {
+  height: clamp(95px, 13vh, 134px);
+  display: flex;
+  align-items: start;
+  justify-content: end;
+  gap: 7px;
+  padding: 11px;
+  background:
+    radial-gradient(ellipse 72% 180% at 20% 140%, #281636 41%, transparent 42%),
+    radial-gradient(
+      ellipse 60% 152% at 78% 23%,
+      #ffd697 12%,
+      #ff8b51 32%,
+      #d85241 55%,
+      transparent 56%
+    ),
+    linear-gradient(164deg, #562e5b 15%, #ff7348 55%, #75202a 56%, #411d34);
+  background-size: cover;
+  background-position: center;
+}
+.profileBanner button,
+.resetPhoto,
+.modeKey,
+.nickDialog header button,
+.choicePair button,
+.nickTabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 33px;
+  border-radius: 10px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 700;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+.profileBanner button {
+  background: #15151bb8;
+  color: #fff;
+  backdrop-filter: blur(10px);
+}
+.profileBanner button:hover,
+.portrait:hover span {
+  background: #1b181d;
+}
+.profileBanner button:nth-of-type(2),
+.resetPhoto,
+.nickDialog header button {
+  padding: 0;
+  width: 34px;
+  flex-shrink: 0;
+}
+.profileName {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px 0 18px;
+  min-height: 60px;
+}
+.profileName .username {
+  font-size: 19px;
+  gap: 7px;
+}
+.profileName .username b,
+.nickSample .username b {
+  max-width: none;
+}
+.profileName .username img,
+.portrait {
+  flex: none;
+}
+.profileName .portrait {
+  position: relative;
+  align-self: start;
+  margin-top: -27px;
+  border: 4px solid var(--side);
+  border-radius: 50%;
+  background: var(--side);
+  box-shadow: 0 3px 15px #0002;
+}
+.profileName .portrait .fox-pic {
+  display: block;
+  width: 68px;
+  height: 68px;
+}
+.portrait span {
+  position: absolute;
+  bottom: 0;
+  right: -2px;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  background: #313138;
+  color: white;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 2px var(--side);
+}
+.resetPhoto {
+  margin-left: auto;
+  color: var(--soft);
+}
+.resetPhoto:hover,
+.modeKey:hover,
+.choicePair button:hover,
+.nickTabs button:hover,
+.nickDialog header button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.editNick span {
+  position: relative;
+  display: block;
+}
+.editNick span svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 16px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.editNick .text-field,
+.loginCard .text-field {
+  margin: 6px 0 0;
+  border-radius: 12px;
+  padding: 10px 40px 10px 14px;
+  line-height: 22px;
+  min-width: 0;
+  font-weight: 600;
+}
+.editNick .text-field:focus,
+.loginCard .text-field:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 15%, transparent);
+}
+.designLine,
+.profileToggles > div,
+.achieve h3,
+.nickDialog header,
+.nickSample,
+.settingsFoot,
+.accountFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.designLine,
+.profileToggles > div {
+  flex-wrap: wrap;
+}
+.choicePair,
+.nickTabs {
+  display: flex;
+  gap: 5px;
+}
+.choicePair button {
+  background: var(--panel);
+  color: var(--soft);
+}
+.choicePair button[aria-pressed='true'] {
+  color: var(--text);
+  background: var(--hover);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.choicePair i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #8884;
+}
+.nickTabs,
+.gate .loginCard > .options {
+  border-radius: 13px;
+  background: var(--panel);
+  padding: 4px;
+  gap: 3px;
+}
+.nickTabs button,
+.loginCard > .options button {
+  flex: 1;
+  min-width: 0;
+  color: var(--soft);
+  padding-inline: 5px;
+  border: 0;
+  background: none;
+  border-radius: 10px;
+}
+.nickTabs button[aria-pressed='true'],
+.loginCard > .options button[aria-pressed='true'] {
+  background: var(--hover);
+  box-shadow: 0 1px 4px #0001;
+  color: var(--text);
+}
+.profileToggles {
+  border-top: 1px solid var(--line);
+  padding-top: 7px;
+}
+.profileToggles > div {
+  min-height: 39px;
+}
+.modeKey {
+  padding: 0 4px;
+  color: var(--soft);
+}
+.shell .switch {
+  width: 39px;
+  height: 23px;
+  padding: 3px;
+  background: color-mix(in srgb, var(--text) 28%, var(--side));
+  flex: none;
+}
+.shell .switch span {
+  width: 17px;
+  height: 17px;
+  box-shadow: 0 1px 4px #0003;
+}
+.shell .switch[aria-checked='true'] {
+  background: var(--brand);
+}
+.shell .switch[aria-checked='true'] span {
+  transform: translateX(16px);
+}
+.profileBottom {
+  margin-top: auto;
+}
+.profileBottom small,
+.profileBottom [role='alert'] {
+  display: block;
+  font-size: 13px;
+  color: var(--soft);
+  margin: 0 0 9px;
+}
+.profileBottom [role='alert'] {
+  color: var(--orange);
+}
+.profileBottom .primary,
+.loginCard .primary,
+.setupActions .primary {
+  border-radius: 14px;
+  min-height: 46px;
+  box-shadow: none;
+}
+.profileColumns .achieve {
+  margin: 0;
+  min-width: 0;
+  border-left: 1px solid var(--line);
+  padding-left: 28px;
+}
+.profileColumns .achieve h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0;
+}
+.achieve h3 span {
+  border-radius: 8px;
+  padding: 3px 9px;
+  background: var(--panel);
+}
+.profileColumns .badge-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 7px 0 6px;
+}
+.profileColumns .badge {
+  display: flex;
+  padding: 10px 0;
+  gap: 13px;
+  background: none;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  align-items: center;
+}
+.profileColumns .badge + .badge {
+  border-top: 1px solid var(--line);
+}
+.profileColumns .coin {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 0;
+}
+.profileColumns .coin img {
+  width: 100%;
+  height: 100%;
+  filter: brightness(1.22);
+}
+.profileColumns .earned .coin {
+  box-shadow: 0 0 0 1px var(--badge);
+}
+.profileColumns .award-info > div:first-child {
+  flex-wrap: nowrap;
+}
+.profileColumns .award-info b {
+  font-size: 14px;
+  line-height: 1.32;
+  font-weight: 800;
+}
+.profileColumns .award-info small {
+  font-size: 12px;
+  margin: 3px 0;
+  color: var(--soft);
+}
+.profileColumns .award-info em {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.profileColumns .meter {
+  margin-top: 7px;
+  height: 4px;
+}
+.profileColumns .achieve p {
+  line-height: 1.45;
+  color: var(--muted);
+  font-size: 12px;
+}
+.nickDialog {
+  margin: auto;
+  width: fit-content;
+  max-width: calc(100vw - 24px);
+  max-height: 90vh;
+  border-radius: 21px;
+  background: var(--side);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 50px #0004;
+}
+.nickDialog[open] {
+  animation: appear 0.15s ease-out;
+}
+.nickDialog::backdrop {
+  background: #0504089c;
+  backdrop-filter: blur(6px);
+}
+.nickDialog > div {
+  padding: 18px;
+}
+.pickerRow {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 20px;
+}
+.pickerRow .picker {
+  margin: 0;
+  width: 265px;
+  max-width: calc(100vw - 65px);
+}
+.pickerRow .picker label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 13px;
+  font-size: 13px;
+}
+.pickerRow .picker label input {
+  width: 80px;
+}
+.nickSample .fox-pic {
+  display: none;
+}
+.nickSample .primary {
+  min-height: 36px;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+.accountFoot {
+  margin: 20px 0 10px;
+  color: var(--muted);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.accountFoot small {
+  font-size: 12px;
+}
+.sheet-profile .account {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  background: var(--panel);
+  border: 0;
+  padding: 10px 14px;
+}
+.sheet-profile .account h3 {
+  display: none;
+}
+.sheet-profile .account p {
+  margin: 0;
+  flex: 1 1 170px;
+}
+.sheet-profile .account > div {
+  margin: 0;
+}
+.sheet-profile .account button {
+  color: var(--orange);
+}
+.loginCard {
+  padding: 28px;
+  max-width: 410px;
+}
+.loginCard .splash {
+  display: none;
+}
+.loginCard .word {
+  justify-content: center;
+  margin: 2px 0 22px;
+  letter-spacing: -0.05em;
+}
+.loginCard form label {
+  display: block;
+  font-size: 14px;
+}
+.loginCard .text-field {
+  width: 100%;
+  padding-right: 12px;
+}
+.loginCard .legacyEntry {
+  display: block;
+  margin: 19px auto 0;
+  color: var(--soft);
+  font-size: 13px;
+}
+.loginCard .legacyEntry:hover {
+  color: var(--text);
+}
+.preferences {
+  max-width: 760px;
+}
+.preferences .setting-group {
+  padding: 20px 22px;
+  margin: 16px 0;
+  border-radius: 18px;
+}
+.preferences .setting-group h2 {
+  font-size: 18px;
+  margin: 0 0 14px;
+}
+.preferences .setting-group h3 {
+  font-size: 14px;
+}
+.preferences .setting-group .options {
+  margin: 0;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.preferences .setting-group .options button {
+  min-height: 40px;
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 11px;
+}
+.preferences .setting-line {
+  font-size: 14px;
+}
+.preferences .setting-line svg {
+  width: 18px;
+}
+.preferences .setting-group .setting-line {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.offlineToggle {
+  padding-inline: 4px;
+}
+.settingsFoot,
+.setupActions {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: var(--soft);
+  font-size: 14px;
+}
+.setupActions .primary {
+  width: auto;
+  flex: 1;
+}
+@media (min-width: 801px) and (max-height: 820px) {
+  .entry.expanded,
+  .sheet-profile .sheet-inner {
+    padding: 18px 23px;
+  }
+  .profileColumns .badge {
+    padding-block: 7px;
+  }
+  .profileFields {
+    gap: 10px;
+  }
+  .profileToggles > div {
+    min-height: 36px;
+  }
+  .setupTitle,
+  .sheet-profile .sheet-head {
+    margin-bottom: 14px;
+  }
+  .profileBanner {
+    height: 92px;
+  }
+}
+@media (max-width: 920px) {
+  .profileColumns {
+    gap: 18px;
+  }
+  .profileColumns .achieve {
+    padding-left: 18px;
+  }
+  .entry.expanded,
+  .sheet-profile .sheet-inner {
+    padding: 20px;
+  }
+}
+@media (max-width: 800px) {
+  .profileColumns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .profileColumns .achieve {
+    border: 0;
+    padding: 0;
+  }
+  .gate .entry.expanded,
+  .shell dialog.sheet.sheet-profile {
+    width: min(550px, 100%);
+  }
+  .profileBanner {
+    height: clamp(92px, 27vw, 143px);
+  }
+  .sheet-profile .sheet-head {
+    position: sticky;
+    top: -20px;
+    padding: 12px 0;
+    background: var(--card);
+    margin-bottom: 4px;
+    z-index: 3;
+  }
+  .sheet-profile .sheet-inner {
+    padding-top: 8px;
+  }
+}
+@media (max-width: 610px) {
+  .pickerRow {
+    flex-direction: column;
+  }
+}
+@media (max-width: 490px) {
+  .entry.expanded,
+  .sheet-profile .sheet-inner,
+  .loginCard {
+    padding: 15px;
+  }
+  .sheet-profile .sheet-head {
+    top: -15px;
+  }
+  .profileName .portrait .fox-pic {
+    width: 55px;
+    height: 55px;
+  }
+  .profileName .portrait {
+    margin-top: -20px;
+  }
+  .profileName {
+    min-height: 54px;
+    padding-inline: 10px;
+    gap: 8px;
+  }
+  .profileName .username {
+    font-size: 16px;
+  }
+  .choicePair button {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .profileColumns .badge {
+    gap: 10px;
+  }
+  .profileColumns .coin {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+  .setupTitle h2,
+  .sheet-profile .sheet-head h2 {
+    font-size: 18px;
+  }
+  .profileFields {
+    font-size: 13px;
+    gap: 12px;
+  }
+  .nickTabs button {
+    font-size: 12px;
+  }
+  .preferences .setting-group {
+    padding: 14px;
+  }
+}

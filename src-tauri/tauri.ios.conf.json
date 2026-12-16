@@ -1,0 +1,7 @@
+{
+  "productName":"Veyra",
+  "identifier":"app.veyra.mobile",
+  "version":"0.7.0",
+  "app":{"windows":[{"title":"Veyra","backgroundColor":"#090809"}]},
+  "bundle":{"iOS":{"minimumSystemVersion":"16.4","bundleVersion":"7"}}
+}

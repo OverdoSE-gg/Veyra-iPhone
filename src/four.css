@@ -1,0 +1,185 @@
+.gate {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  display: flex;
+  background: radial-gradient(ellipse at 65% 20%, #a144232b, transparent 60%), var(--bg, #100f12);
+  padding: 28px;
+}
+.entry {
+  margin: auto;
+  width: min(445px, 100%);
+  padding: 32px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  animation: appear 0.34s ease-out;
+}
+.entry.expanded {
+  width: min(950px, 100%);
+}
+.entry form label,
+.privacy {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+}
+.entry h2,
+.entry h1 {
+  font-size: 26px;
+  margin: 18px 0;
+}
+.word,
+.friend {
+  display: flex;
+  gap: 12px;
+  font-size: 26px;
+  align-items: center;
+}
+.friend {
+  justify-content: space-between;
+  font-size: 16px;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.splash {
+  width: 158px;
+  margin: 4px auto 24px;
+  border-radius: 30%;
+}
+.entry [role='alert'] {
+  color: #ff8a66;
+  margin: 14px 0;
+}
+.roleMark,
+.face {
+  border-radius: 50%;
+  display: inline-block;
+  vertical-align: middle;
+}
+.face {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+}
+.shell .hero .ribbon {
+  background: #181419;
+}
+.shell .hero.with-song .wave-song {
+  width: clamp(125px, 17vw, 218px);
+  left: 77%;
+}
+.shell .hero.with-song .wave-song .cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 20px;
+  box-shadow: 0 14px 38px #0006;
+  animation: appear 0.4s;
+}
+.shell .big-player .signal:not(.plain) {
+  height: 60px;
+}
+.shell .player .signal:not(.plain) {
+  height: 25px;
+}
+.shell .signal i {
+  min-width: 2px;
+  border-radius: 8px;
+}
+.shell .timeline {
+  display: flex;
+  align-items: center;
+}
+.shell .signal {
+  width: 100%;
+  overflow: hidden;
+}
+.shell .timeline input {
+  z-index: 3;
+}
+.genres a {
+  background-size: cover;
+  background-position: center;
+}
+.gate input {
+  width: 100%;
+}
+.gate input[type='checkbox'] {
+  width: auto;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (max-width: 760px) {
+  .profileColumns {
+    grid-template-columns: 1fr;
+  }
+  .shell .hero.with-song .wave-song .cover {
+    width: 18vw;
+    height: 18vw;
+  }
+  .gate {
+    padding: 8px;
+  }
+  .entry {
+    padding: 16px;
+  }
+}
+.shell .genres a {
+  background-size:
+    auto 115%,
+    auto 110%;
+  background-repeat: no-repeat;
+  background-position:
+    center,
+    right center;
+  background-color: #252227;
+  border: 1px solid #ffffff0d;
+}
+.shell .genres {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+.idleFox {
+  position: absolute;
+  width: min(34%, 318px);
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(closest-side, #000 60%, transparent);
+  opacity: 0.95;
+  pointer-events: none;
+}
+.now-note .face,
+.now-note svg,
+.note-row .face,
+.note-row svg:not(.lucide) {
+  display: inline-block;
+  width: 25px;
+  height: 25px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.profileColumns .coin img {
+  object-fit: cover;
+}
+.profileColumns .coin {
+  border: 0;
+}
+.username .roleMark {
+  width: 20px;
+  height: 20px;
+}
+.shell .genres a {
+  background-size:
+    100% 100%,
+    auto 115%;
+}

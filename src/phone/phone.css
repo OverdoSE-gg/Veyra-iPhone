@@ -1,0 +1,837 @@
+.v-social {
+  display: none;
+}
+.shell .v-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shell .cover.v-frame img {
+  position: absolute;
+  max-width: none;
+  width: 200%;
+  height: 200%;
+  object-fit: fill;
+  border-radius: 0;
+}
+.shell.iphone {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, 'Manrope Variable', sans-serif;
+  --tabs: calc(86px + env(safe-area-inset-bottom));
+  --foot: 63px;
+  --bar: calc(67px + env(safe-area-inset-top));
+  --gutter: clamp(16px, 5vw, 26px);
+  --sidePad: max(12px, env(safe-area-inset-left));
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+.iphone[data-theme='dark'][data-shade='night'] {
+  --bg: #090809;
+}
+.iphone .workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+.iphone main#page {
+  padding: 0 var(--gutter) calc(var(--tabs) + var(--foot) + 24px);
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.iphone .content {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+.iphone .topbar {
+  background: transparent;
+  padding: env(safe-area-inset-top) var(--gutter) 0;
+  position: relative;
+  height: var(--bar);
+  display: flex;
+  justify-content: space-between;
+  flex: none;
+  border: 0;
+  backdrop-filter: none;
+}
+.iphone .topbar .brand {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.iphone .topbar .brand svg {
+  background: none;
+  padding: 0;
+  color: var(--brand);
+  width: 34px;
+}
+.iphone .topbar .top-tools {
+  margin: 0;
+}
+.iphone .topbar .avatar {
+  border: none;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+.iphone .avatar .roleMark,
+.iphone .avatar .nick,
+.iphone .avatar b,
+.iphone .avatar span:not(:first-child),
+.iphone .theme-btn,
+.iphone .history-btns,
+.iphone .topbar:not(.searching) .search-field,
+.iphone .topbar.searching .brand {
+  display: none;
+}
+.iphone .topbar.searching .search-field {
+  display: flex;
+}
+.iphone input:not([type='range']),
+.iphone textarea {
+  font-size: 16px !important;
+}
+.iphone button,
+.iphone a {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.iphone .v-frost,
+.iphone .player.glass {
+  border: 1px solid #ffffff24;
+  border-top-color: #ffffff4d;
+  box-shadow:
+    0 5px 23px #0003,
+    inset 0 -1px 1px #ffffff12;
+  background:
+    linear-gradient(155deg, #ffffff1a, #ffffff05 55%, #ffffff10),
+    color-mix(in srgb, var(--bg) 67%, transparent);
+  -webkit-backdrop-filter: blur(23px) saturate(1.55);
+  backdrop-filter: blur(23px) saturate(1.55);
+}
+.iphone .workspace::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: auto 0 0;
+  height: calc(var(--tabs) + 10px);
+  background: linear-gradient(transparent, var(--bg) 85%);
+  z-index: 5;
+}
+.iphone .v-tabs,
+.iphone .player.glass {
+  position: fixed;
+  z-index: 6;
+  left: var(--sidePad);
+  right: var(--sidePad);
+  bottom: calc(8px + env(safe-area-inset-bottom));
+  height: 65px;
+  padding: 5px;
+  display: flex;
+  border-radius: 38px;
+  gap: 0;
+  align-items: stretch;
+  width: auto;
+  max-width: 540px;
+  margin: auto;
+}
+.v-tabs a,
+.v-tabs button {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 650;
+  font-size: clamp(10px, 2.8vw, 12px);
+  border-radius: 29px;
+  color: var(--text);
+}
+.v-tabs .active,
+.v-filter [aria-pressed='true'] {
+  color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 17%, transparent);
+}
+.iphone[data-theme='light'] .v-tabs .active {
+  color: var(--orange);
+}
+.v-tabs svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.9;
+}
+.iphone .player.glass {
+  bottom: calc(79px + env(safe-area-inset-bottom));
+  height: 60px;
+  border-radius: 22px;
+  gap: 4px;
+  padding: 7px 9px;
+  align-items: center;
+}
+.iphone .player.glass[data-used='false'],
+.iphone .player .now > .icon-btn,
+.iphone .player .utility,
+.iphone .player .progress,
+.iphone .player .controls .icon-btn:not(:nth-child(3), :nth-child(4)) {
+  display: none;
+}
+.iphone .player .now {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+.iphone .player .middle {
+  width: auto;
+  display: block;
+  flex: none;
+}
+.iphone .player .controls {
+  gap: 0;
+}
+.iphone .player .controls .icon-btn:is(:nth-child(3), :nth-child(4)) {
+  display: grid;
+  width: 43px;
+  height: 44px;
+  place-items: center;
+  background: transparent;
+  color: var(--text);
+  padding: 0;
+  box-shadow: none;
+}
+.iphone .player .now-title .cover {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+}
+.iphone .player .now-title .metadata b {
+  font-size: 14px;
+}
+.iphone .hero,
+.iphone .hero.with-song {
+  border: 0;
+  box-shadow: none;
+  isolation: isolate;
+  min-height: 188px;
+  height: clamp(184px, 23dvh, 240px);
+  margin: 0 calc(-1 * var(--gutter)) 22px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: 0;
+  background: none;
+  padding: 0 var(--gutter);
+}
+.iphone .hero .ribbon {
+  background: radial-gradient(
+    ellipse 68% 66% at 44% 50%,
+    color-mix(in srgb, var(--brand) 44%, transparent),
+    transparent
+  );
+  inset: 0;
+  mask-image: linear-gradient(transparent, black 27%, black 70%, transparent);
+  border-radius: 0;
+}
+.iphone .hero .ribbon canvas {
+  mask-image: none;
+  transform: translateX(-18%) scale(1.5);
+  opacity: 0.97;
+}
+.iphone .hero .ribbon:after,
+.iphone .hero:before,
+.iphone .hero:after,
+.iphone .hero p {
+  display: none;
+}
+.iphone .hero .hero-text {
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  align-items: start;
+}
+.iphone .hero .hero-text h1 {
+  font-size: clamp(39px, 10.6vw, 52px);
+  font-weight: 820;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+  margin: 0;
+}
+.iphone .hero .hero-actions {
+  margin: 17px 0 0;
+  justify-content: flex-start;
+}
+.iphone .hero .primary {
+  min-height: 47px;
+  border-radius: 32px;
+  color: #160b06;
+  font-size: 17px;
+  padding: 0 24px;
+  box-shadow:
+    inset 0 1px 1px #fffd,
+    inset 0 0 12px #fff3,
+    0 5px 25px #0001;
+}
+.iphone .shelf {
+  margin: 0 0 28px;
+}
+.iphone .section-title,
+.v-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  gap: 8px;
+}
+.iphone .section-title h2,
+.iphone .v-heading h2 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  font-size: clamp(19px, 5.55vw, 26px);
+  margin: 0;
+  line-height: 1.2;
+}
+.v-heading > svg {
+  width: 21px;
+  color: var(--soft);
+}
+.iphone .section-title a {
+  font-size: 0;
+  gap: 0;
+}
+.iphone .section-title a svg {
+  height: 21px;
+  width: 21px;
+}
+.iphone .v-rail,
+.iphone .mixRail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter);
+  scroll-snap-type: x proximity;
+  scroll-padding-left: var(--gutter);
+}
+.iphone .v-rail button,
+.iphone .mixRail .action {
+  scroll-snap-align: start;
+  width: min(41vw, 195px);
+  flex: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  display: block;
+  border: none;
+  background: none;
+}
+.iphone .v-rail .cover,
+.iphone .mixRail .action .cover,
+.iphone .v-library .cover,
+.v-heart {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+.iphone .v-rail b,
+.iphone .mixRail .metadata b,
+.v-library b,
+.v-rail small,
+.v-library small,
+.iphone .mixRail small {
+  display: block;
+  font-size: 15px;
+  font-weight: 720;
+  margin-top: 7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.iphone .v-rail small,
+.iphone .mixRail small,
+.v-library small {
+  font-size: 13px;
+  margin-top: 1px;
+  color: var(--muted);
+  font-weight: 510;
+}
+.iphone .v-library,
+.iphone .genres {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+}
+.iphone .v-library a {
+  min-width: 0;
+}
+.iphone .genres {
+  gap: 11px;
+}
+.iphone .genres a {
+  height: 102px;
+  background: linear-gradient(
+    127deg,
+    var(--panel),
+    color-mix(in srgb, var(--brand) 14%, var(--bg))
+  );
+  border-radius: 17px;
+  isolation: isolate;
+  position: relative;
+  padding: 12px;
+  font-size: 16px;
+}
+.iphone .genres a .genreInk {
+  height: 66%;
+  top: 7%;
+  right: 5%;
+  width: 52%;
+  opacity: 0.95;
+  transform: none;
+}
+.iphone .v-heading h1 {
+  font-size: 32px;
+  margin: 0;
+}
+.v-heading .icon-btn {
+  border-radius: 100%;
+  width: 42px;
+  height: 42px;
+}
+.v-filter {
+  border-radius: 30px;
+  display: flex;
+  margin: 15px 0 22px;
+  padding: 4px;
+}
+.v-filter button {
+  flex: 1;
+  padding: 9px 3px;
+  border-radius: 24px;
+  font-size: 14px;
+}
+.iphone .v-filter button[aria-pressed='true'] {
+  color: #150905;
+  background: var(--brand);
+}
+.v-heart {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--brand) 22%, #221515), #140f0c);
+}
+.v-heart i {
+  display: block;
+  height: 69%;
+  aspect-ratio: 1;
+  background: var(--brand);
+  mask: url('/chalk/heart.png') center/contain no-repeat;
+}
+.iphone .v-social {
+  display: block;
+  padding: 10px 0 15px;
+  color: var(--brand);
+}
+.iphone .v-friends {
+  margin: 24px 0 0;
+}
+.iphone .v-friends svg:last-child {
+  margin-left: auto;
+}
+.iphone .sheet[open] {
+  max-width: 100vw;
+  max-height: calc(100dvh - env(safe-area-inset-top) - 12px);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.iphone .sheet-head {
+  gap: 8px;
+}
+.iphone .profileColumns {
+  grid-template-columns: minmax(0, 1fr);
+}
+.iphone .gate {
+  padding-top: calc(10px + env(safe-area-inset-top));
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+.iphone .toast {
+  bottom: calc(var(--tabs) + 72px);
+}
+.iphone .loginCard {
+  max-width: 100%;
+}
+
+.iphone dialog.v-deck {
+  --text: white;
+  --soft: #fffd;
+  --dim: #ffffff9c;
+  --muted: #ffffffad;
+  --panel: #ffffff0b;
+  --bg: #110e14;
+  --glass: #19151d99;
+  --line: #ffffff1a;
+  --top: env(safe-area-inset-top);
+  --bottom: env(safe-area-inset-bottom);
+  --space: clamp(17px, 6vw, 28px);
+  color-scheme: dark;
+  position: fixed;
+  inset: 0;
+  background: #100e12;
+  color: white;
+  padding: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  isolation: isolate;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.v-deck::backdrop {
+  background: #0004;
+}
+.v-light,
+.v-light > div {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.v-light {
+  transition:
+    opacity 0.18s,
+    transform 0.24s;
+  will-change: opacity, transform;
+}
+.v-light > div {
+  z-index: 0;
+}
+.v-surface {
+  touch-action: none;
+  padding: calc(var(--top) + 15px) var(--space) calc(var(--bottom) + 12px);
+  display: grid;
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 44px minmax(0, 1fr) minmax(66px, auto) 51px clamp(62px, 9dvh, 84px) 50px;
+  align-items: center;
+  gap: clamp(7px, 1.8dvh, 23px);
+}
+.v-grip {
+  position: absolute;
+  top: calc(var(--top) + 6px);
+  width: 35px;
+  height: 4px;
+  border-radius: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fffa;
+}
+.v-head,
+.v-info,
+.v-transport,
+.v-tail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.v-head strong {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.v-head strong svg {
+  color: var(--brand);
+  width: 21px;
+  stroke-width: 3;
+}
+.iphone .v-deck .icon-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  flex: none;
+  color: #fff;
+}
+.iphone .v-deck .v-frost {
+  background: linear-gradient(135deg, #fff2, #fff1);
+  border-color: #fff4;
+  box-shadow:
+    inset 1px 1px 1px #fff3,
+    inset -2px -2px 10px #ffffff10,
+    0 3px 18px #0001;
+}
+.iphone .v-deck .icon-btn svg {
+  height: 23px;
+  width: 23px;
+}
+.v-art {
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  position: relative;
+  container-type: size;
+}
+.v-sleeve {
+  position: absolute;
+  inset: 0;
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+  margin: auto;
+  box-shadow: 0 12px 35px #0003;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #151114;
+}
+.iphone .v-sleeve .cover {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  display: grid;
+  place-items: center;
+  object-fit: cover;
+}
+.v-art img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.iphone .v-sleeve .disc6 {
+  width: 60%;
+  height: 60%;
+}
+.v-info > div {
+  min-width: 0;
+}
+.v-info b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.11;
+  font-size: clamp(19px, 5.65vw, 27px);
+  letter-spacing: -0.035em;
+  font-weight: 810;
+  overflow-wrap: anywhere;
+}
+.v-info span {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 17px;
+  line-height: 1.25;
+  margin-top: 5px;
+  font-weight: 550;
+  color: #fffc;
+}
+.iphone .v-deck .progress {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  gap: 0;
+  margin: 0;
+  align-items: center;
+}
+.iphone .v-deck .progress .timeline {
+  display: block;
+  grid-row: 1;
+  grid-column: 1/-1;
+  width: 100%;
+  height: 35px;
+  overflow: visible;
+}
+.iphone .v-deck .timeline input {
+  height: 44px;
+  touch-action: none;
+}
+.iphone .v-deck .timeline .soundBars {
+  height: 100%;
+  width: 100%;
+}
+.iphone .v-deck .progress time {
+  width: auto;
+  color: #fffc;
+  font-size: 12px;
+  text-align: left;
+}
+.iphone .v-deck .progress time:last-child {
+  text-align: right;
+}
+.iphone .v-transport .icon-btn svg {
+  width: 26px;
+  height: 26px;
+}
+.iphone .v-deck .icon-btn:is(.liked, [aria-pressed='true']) {
+  color: var(--brand);
+}
+.iphone .v-deck .v-play {
+  height: clamp(60px, 8.8dvh, 82px);
+  width: auto;
+  aspect-ratio: 1;
+  background: var(--brand);
+  box-shadow:
+    inset 0 1px 2px #fffe,
+    inset 0 -2px 11px #fff7,
+    0 4px 29px color-mix(in srgb, var(--brand) 33%, transparent);
+  color: #110d0a;
+}
+.iphone .v-deck .v-play svg {
+  width: 31px;
+  height: 31px;
+}
+.v-tail {
+  gap: 12px;
+}
+.v-tail button:first-child {
+  height: 49px;
+  flex: 1;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 690;
+  padding: 0 17px;
+}
+.v-tail svg:last-child {
+  margin-left: auto;
+}
+.iphone .v-deck .v-tail .icon-btn {
+  width: 49px;
+  height: 49px;
+}
+.iphone .v-deck .v-tail .icon-btn svg {
+  margin: auto;
+}
+.v-detail {
+  position: absolute;
+  inset: calc(var(--top) + 26px) 0 0;
+  border-radius: 28px 28px 0 0;
+  background: #131015d9;
+  backdrop-filter: blur(26px) saturate(1.55);
+  -webkit-backdrop-filter: blur(26px) saturate(1.55);
+  padding: 0 20px calc(var(--bottom) + 25px);
+  overflow: auto;
+  border-top: 1px solid #fff4;
+  box-shadow: 0 0 0 60px #0003;
+  overscroll-behavior: contain;
+}
+.v-detail .v-heading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 -20px 15px;
+  padding: 11px 20px;
+  background: linear-gradient(#17151aef, #17151ae0);
+  border-radius: 24px 24px 0 0;
+}
+.iphone .v-detail .lyric5 {
+  height: calc(100dvh - var(--top) - var(--bottom) - 222px);
+  max-height: none;
+  position: relative;
+  mask-image: linear-gradient(transparent, black 8%, black 89%, transparent);
+  padding: 14vh 0 25vh;
+}
+.iphone .v-detail .lyric5 button {
+  font-size: clamp(20px, 6vw, 30px);
+  line-height: 1.3;
+  transition:
+    opacity 0.3s,
+    color 0.3s,
+    transform 0.34s;
+  transform-origin: left center;
+  opacity: 0.54;
+  color: white;
+  width: 96%;
+}
+.iphone .v-detail .lyric5 button[aria-current='true'] {
+  color: #fff;
+  opacity: 1;
+  transform: scale(1.035);
+  text-shadow: 0 2px 14px #fff3;
+}
+@media (max-height: 740px) {
+  .v-surface {
+    gap: 5px;
+    grid-template-rows: 44px minmax(0, 1fr) minmax(52px, auto) 48px 62px 46px;
+  }
+  .v-info b {
+    font-size: 18px;
+  }
+  .v-info span {
+    font-size: 14px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .v-surface {
+    padding-inline: max(env(safe-area-inset-left), 16px) max(env(safe-area-inset-right), 16px);
+    grid-template-columns: 42% 1fr;
+    grid-template-rows: 44px 1fr 46px 56px 42px;
+    column-gap: 25px;
+  }
+  .v-art {
+    grid-area: 1/1/-1/2;
+  }
+  .v-info b {
+    font-size: 17px;
+  }
+  .iphone .v-deck .v-play {
+    height: 55px;
+  }
+  .iphone .v-deck .v-tail button {
+    height: 40px;
+  }
+  .iphone .v-tabs {
+    height: 50px;
+  }
+  .iphone .player.glass {
+    bottom: calc(61px + env(safe-area-inset-bottom));
+    height: 52px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iphone * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.iphone .hero .ribbon canvas {
+  transform: translateX(-6%) scale(1.15);
+  mask-image: radial-gradient(ellipse 55% 58% at 58% 46%, black, transparent);
+  opacity: 1;
+}
+.iphone .hero .ribbon {
+  background: radial-gradient(
+    ellipse 56% 63% at 46% 42%,
+    color-mix(in srgb, var(--brand) 58%, transparent),
+    transparent
+  );
+}
+.iphone .v-tabs:after {
+  content: '';
+  position: absolute;
+  inset: -28px -20px -56px;
+  z-index: -1;
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 94%, transparent));
+  pointer-events: none;
+  mask-image: linear-gradient(transparent 60%, black);
+}
+.iphone #page .content > h1 {
+  margin-bottom: 22px;
+}

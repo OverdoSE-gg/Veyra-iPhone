@@ -1,0 +1,63 @@
+[package]
+name = "sona"
+version = "0.6.1"
+description = "Локальный музыкальный плеер Veyra"
+edition = "2021"
+rust-version = "1.88"
+
+[lib]
+name = "sona_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "sona"
+required-features = ["native"]
+
+[features]
+default = ["native"]
+native = ["dep:tauri", "dep:tauri-build"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[target.'cfg(target_os="ios")'.dependencies]
+security-framework = "3.7"
+reqwest = {version="0.12", default-features=false,features=["rustls-tls-webpki-roots"]}
+
+[build-dependencies]
+cc = "1"
+tauri-build = { version = "2", optional = true, features = [] }
+
+[dependencies]
+rusqlite = { version = "0.37", features = ["bundled"] }
+tauri = { version = "2", optional = true, features = [] }
+
+[profile.release]
+strip = true
+opt-level = "s"
+
+[dev-dependencies]
+tempfile = "3"
+
+[dependencies.reqwest]
+version = "0.12"
+default-features = false
+features = ["rustls-tls-native-roots", "json", "gzip", "system-proxy", "socks", "stream"]
+[dependencies.tokio]
+version="1"
+features= ["sync", "rt-multi-thread", "macros", "time"]
+[dependencies.serde]
+version="1"
+features= ["derive"]
+[dependencies.serde_json]
+version="1"
+[dependencies.html-escape]
+version="0.2"
+[dependencies.regex]
+version="1"
+
+[target.'cfg(target_os="android")'.dependencies]
+jni = "0.21.1"
+base64 = "0.22"
+reqwest = {version="0.12", default-features=false,features= ["rustls-tls-webpki-roots"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = {version="0.61.2",features= ["Win32_Foundation", "Win32_Security_Cryptography"] }
